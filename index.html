@@ -261,6 +261,8 @@
 					coffee: "Buy Coffee"
 				}
 			};
+			// Maps each command category to its translation key in i18n
+			const catKeys = { network: 'cat_net', system: 'cat_sys', disk: 'cat_disk', shell: 'cat_shell' };
 			// --- State ---
 			let currentLang = localStorage.getItem('lang') || 'lt'; // Default Lithuanian
 			let currentCategory = 'all';
@@ -303,12 +305,13 @@
 				noResults.classList.add('hidden');
 				filtered.forEach(item => {
 					const desc = currentLang === 'lt' ? item.desc_lt : item.desc_en;
+					const catLabel = i18n[currentLang][catKeys[item.cat]] || item.cat;
 					const card = document.createElement('div');
 					card.className = "bg-white dark:bg-win-dark border border-gray-200 dark:border-gray-700 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between h-full";
 					card.innerHTML = `
 						<div>
 							<div class="flex items-center justify-between mb-2">
-								<span class="text-xs font-semibold uppercase tracking-wider text-gray-400">${item.cat}</span>
+								<span class="text-xs font-semibold uppercase tracking-wider text-gray-400">${catLabel}</span>
 								<i class="fas fa-terminal text-gray-300 group-hover:text-win-blue transition-colors"></i>
 							</div>
 							<code tabindex="0" role="button" data-copy-id="${item.id}" class="cmd-font block text-lg font-bold text-win-blue dark:text-blue-400 mb-3 break-all cursor-pointer select-all focus:outline-none focus:ring-1 focus:ring-win-blue rounded" title="Click or press Enter to copy">${item.cmd}</code>
